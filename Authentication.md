@@ -22,7 +22,7 @@ For example, the default setting is to allow view-access to everything:
 	$config['authProvider']['default'] = ['view_(servers|images)'];
 ```
 
-These default permissions are not currently enforced and may be ignored by AuthProviders. In future these will be used whenever the auth providers returns `False` for the `isAuthenticated()` check.
+These default permissions are used whenever the auth provider returns `False` for the `isAuthenticated()` check.
 
 # Providers
 
@@ -30,11 +30,11 @@ There are a number of pre-bundled AuthProviders for a variety of use cases, or y
 
 ## FullAuthProvider
 
-This is the default, and provides all permissions to all users. This is equivilent to setting the default permissions to `['.*']`
+This is the default, and provides all permissions to all users. This is equivalent to setting the default permissions to `['.*']`
 
 ## NullAuthProvider
 
-This provider provides no permissions to anyone. This is equivilent to setting the default permissions to `[]`
+This provider provides no permissions to anyone. This is equivalent to setting the default permissions to `[]`
 
 ## PasswordAuthProvider
 
