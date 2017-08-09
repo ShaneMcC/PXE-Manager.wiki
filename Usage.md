@@ -56,7 +56,7 @@ Post-Install Script is an additional script that can be defined to be used as a 
 
 Variables can be used in any of the scripts by using `{{ getVariable('varname') }}` which will return the value of the variable if it was set (as a string), else it will return a blank string. You can change the default return value by passing it as a second parameter, eg `{{ getVariable('varname', 'default value') }}`
 
-You can also get information about the current server in templates using `{{ getServerInfo('varname') }}` where `varname` is one of: name, id, hash, macaddr, image, imageid, enabled. 
+You can also get information about the current server in templates using `{{ getServerInfo('varname') }}` where `varname` is one of: `name`, `id`, `hash`, `macaddr`, `image`, `imageid`, `enabled`. 
 
 # Servers
 
