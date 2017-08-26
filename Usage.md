@@ -48,7 +48,7 @@ These 3 sections all behave the same, but are used at different parts of the boo
 
 These are implemented as [TWIG](https://twig.symfony.com/) templates which allows for a mixture of very simple and very-powerful templates.
 
-The PXE-Data section defines how to boot the image, this is either a pxelinux menu item fragment (ie, you just provide KERNEL and APPEND entries) or a full ipxe script (If the first line is #!ipxe then we will automatically chain ipxe from pxelinux and pass it this script).
+The PXE-Data section defines how to boot the image, this is either a pxelinux menu item fragment (ie, you just provide KERNEL and APPEND entries), a full pxelinux config (if the first line is `#!pxelinux`) or a full ipxe script (If the first line is `#!ipxe` - we will automatically chain ipxe from pxelinux and pass it this script).
 
 KickStart/Preseed Data is the script that gets passed to the installer to define how to install the OS. This must be passed in the PXE-Data section by providing `{{ getScriptURL() }}` as the URL to download the script from.
 
@@ -105,4 +105,3 @@ This will return the post-install script. There is also a shorthand function for
 ### serverlog/<loglevel>?entry=Some%20Text
 
 This allows you to add a log entry to the server logs section of the web ui. Log Levels and Entries are all freeform, and you can use the pre-defined function `{{ getLogUrl('loglevel', 'Some Text') }}` to generate the correct url-encoded URL to use.
-
