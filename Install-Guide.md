@@ -16,7 +16,7 @@ Firstly we need to install a few pre-requirements:
 ```bash
 add-apt-repository -y ppa:ondrej/php
 apt-get update
-apt-get -y install dnsmasq apache2 libapache2-mod-php7.1 git php7.1-sqlite3 composer tftpd-hpa pxelinux ipxe unzip
+apt-get -y install dnsmasq apache2 libapache2-mod-php7.1 git php7.1-sqlite3 composer tftpd-hpa pxelinux ipxe unzip syslinux.efi
 ```
 
 ## Setting up routing/firewalling.
@@ -28,7 +28,7 @@ Firstly, install `ipset` and `iptables-persistent` to make firewall rule managem
 apt-get install ipset iptables-persistent
 ```
 
-We will allow the 192.168.0.0/24 network to access the management and block everything else from eth0. We will also setup NAT from eth1.
+We will allow the 192.168.0.0/24 network to access management and block everything else from eth0. We will also setup NAT from eth1.
 
 If you have IPv6 enabled you will need to re-create appropriate INPUT rules there.
 
@@ -64,9 +64,11 @@ echo "dhcp-range=192.168.1.50,192.168.1.150,15m" >> /etc/dnsmasq.conf
 echo "dhcp-boot=pxelinux.0,192.168.1.1" >> /etc/dnsmasq.conf
 service dnsmasq restart
 
+cp /usr/lib/SYSLINUX.EFI/efi64/syslinux.efi /var/lib/tftpboot/syslinux.efi
 cp /usr/lib/PXELINUX/pxelinux.0 /var/lib/tftpboot/pxelinux.0
 cp /usr/lib/syslinux/modules/bios/ldlinux.c32 /var/lib/tftpboot/ldlinux.c32
 cp /boot/ipxe.lkrn /var/lib/tftpboot/ipxe.lkrn
+cp /boot/ipxe.efi /var/lib/tftpboot/ipxe.efi
 
 mkdir /var/lib/tftpboot/pxelinux.cfg/
 chown www-data: /var/lib/tftpboot/pxelinux.cfg/
