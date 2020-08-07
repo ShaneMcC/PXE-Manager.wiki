@@ -16,7 +16,7 @@ Firstly we need to install a few pre-requirements:
 ```bash
 add-apt-repository -y ppa:ondrej/php
 apt-get update
-apt-get -y install dnsmasq apache2 libapache2-mod-php7.1 git php7.1-sqlite3 composer tftpd-hpa pxelinux ipxe unzip syslinux.efi
+apt-get -y install dnsmasq apache2 libapache2-mod-php7.4 git php7.4-sqlite3 composer tftpd-hpa pxelinux ipxe unzip syslinux-efi
 ```
 
 ## Setting up routing/firewalling.
